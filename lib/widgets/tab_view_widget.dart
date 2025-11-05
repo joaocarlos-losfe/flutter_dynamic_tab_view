@@ -9,6 +9,7 @@ import 'package:tab_view/services/keyboard_service.dart';
 /// Permite que qualquer widget da aplicação abra novas abas dinamicamente.
 /// Exemplo de uso em uma página:
 ///
+// ignore: unintended_html_in_doc_comment
 ///   context.read<TabProvider>().openNewTab(
 ///     "Configurações",
 ///     Icons.settings,
@@ -32,6 +33,7 @@ import 'package:tab_view/services/keyboard_service.dart';
 ///        },
 ///
 ///
+
 class TabViewWidgetProvider extends ChangeNotifier {
   final Function(String, IconData, {bool isClosable}) openNewTab;
   TabViewWidgetProvider(this.openNewTab);
@@ -50,12 +52,6 @@ class _TabViewWidgetData {
     required this.isClosable,
   });
 }
-
-/// CustomTabView
-/// ----------------------------------------------------------------------------
-/// Componente base do sistema de abas.
-/// - Exibe a barra superior com as abas abertas.
-/// - Permite fechar ou abrir novas abas dinamicamente.
 
 class TabViewWidget extends StatefulWidget {
   final Widget initialPage;
@@ -83,7 +79,7 @@ class TabViewWidget extends StatefulWidget {
     this.activeTabColor,
     this.hoverColor,
     this.tabTextStyle,
-    this.tabHeight = 45,
+    this.tabHeight = 42,
     required this.maxTotalTabs,
   });
 
@@ -176,7 +172,7 @@ class _TabViewWidgetState extends State<TabViewWidget>
     }
   }
 
-  /// Recria o TabController quando o número de abas muda
+  /// Recria o TabController quando o numero de abas muda
   void _recreateTabController({int? initialIndex}) {
     _tabController.dispose();
     _tabController = TabController(
@@ -330,8 +326,8 @@ class _TabViewWidgetState extends State<TabViewWidget>
                                                   ? tabColor
                                                   : theme
                                                         .textTheme
-                                                        .bodyMedium
-                                                        ?.color,
+                                                        .bodyLarge!
+                                                        .color,
                                             ),
                                             const SizedBox(width: 6),
                                             Flexible(
@@ -349,9 +345,8 @@ class _TabViewWidgetState extends State<TabViewWidget>
                                                                     .textTheme
                                                                     .bodyMedium
                                                                     ?.color,
-                                                          fontWeight: isActive
-                                                              ? FontWeight.w600
-                                                              : null,
+                                                          fontWeight:
+                                                              FontWeight.w500,
                                                         ),
                                                 overflow: TextOverflow.ellipsis,
                                               ),

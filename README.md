@@ -17,6 +17,8 @@ O componente permite **abrir, alternar e fechar abas dinamicamente** em uma úni
 
 ---
 
+![Alt text](demo.gif "Optional title")
+
 ## Visão geral
 
 O `TabViewWidget` é um **container de múltiplas páginas** com suporte a:
@@ -26,6 +28,7 @@ O `TabViewWidget` é um **container de múltiplas páginas** com suporte a:
 * Ícones personalizados e títulos configuráveis.
 * Preservação de estado por aba (ideal para dashboards).
 * Fechamento condicional de abas (configurável por flag).
+* Navegação entre tabs usando o teclado (alt ou option + setas (esquerda ou direita)).
 
 ---
 
@@ -50,7 +53,7 @@ O componente principal que gerencia:
 | `activeTabColor`  | `Color?`                                        | Cor de destaque da aba ativa.                                                |
 | `hoverColor`      | `Color?`                                        | Cor aplicada quando o mouse passa sobre uma aba.                             |
 | `tabTextStyle`    | `TextStyle?`                                    | Estilo do texto das abas.                                                    |
-| `tabHeight`       | `double`                                        | Altura da barra de abas. Padrão: `45`.                                       |
+| `tabHeight`       | `double`                                        | Altura da barra de abas. Padrão: `42`.                                       |
 
 ---
 
@@ -168,8 +171,8 @@ Essas animações são controladas pelo pacote [`flutter_animate`](https://pub.d
 ## Boas práticas
 
 1. **Evite títulos repetidos** nas abas — eles são usados como chave de identificação.
-2. **Use `isClosable: false`** para páginas principais (como “Dashboard”).
-3. **User `maxTotalTab` para definir o número total de abas máxima que podem ser aberto.
+2. **Use `isClosable: false`** para páginas principais (como “HomePage”).
+3. **Use `maxTotalTab`** para definir o número total de abas máxima que podem ser aberto.
 3. **Aplique `Provider` globalmente** apenas no widget raiz que contém o `TabViewWidget`.
 
 ---
@@ -189,19 +192,15 @@ lib/
  │    └── users_page.dart
 ```
 
+## Pacotes utilizados
+1. **flutter_animate: ^4.5.2**  para animações.
+2. **provider: ^6.1.5+1** para para gerenciar a criação das abas.
+3. **keyboard_service.dart** para manipulação via teclado das abas. certifique de ter o widget em `package:tab_view/services/keyboard_service.dart` ou no seu pacote de widgets.
 ---
 
-## 📚 Exemplo de fluxo
+## Exemplo de fluxo
 
 1. O usuário abre o app → “Página Principal” é exibida.
 2. Ele clica em “Abrir Dashboard” → nova aba “Dashboard” é criada.
 3. No Dashboard, clica em “Relatórios” → nova aba “Relatórios” é aberta.
 4. Cada aba mantém seu estado até ser fechada.
-
----
-
-## 🏁 Conclusão
-
-O `TabViewWidget` é uma solução completa e extensível para aplicações que exigem **múltiplas páginas simultâneas**. Com sua API intuitiva e design modular, ele se integra facilmente a qualquer arquitetura Flutter baseada em `Provider`.
-
----
